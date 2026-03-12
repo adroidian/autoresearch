@@ -7,7 +7,7 @@ Two strategies:
    Fast, no gateway restart needed. Agent reloads from files on next turn.
    
 2. SPAWN (preferred): Use OpenClaw subagent API to spawn a fresh isolated session
-   with the target identity files loaded as attachments. Dies after test.
+   with the target identity files loaded as attachments. Cleaned up after test (never instantiated, so not ended — deleted).
 
 Both return a session handle that persona_test.py can send prompts to.
 """
@@ -133,7 +133,7 @@ def send_to_session(session_key: str, message: str, timeout: int = 30) -> str:
 
 
 def kill_session(session_key: str) -> bool:
-    """Kill a spawned test session after the run."""
+    """Clean up (delete) a spawned test session after the run."""
     try:
         resp = requests.post(
             f"{OPENCLAW_GATEWAY}/sessions/{session_key}/kill",
